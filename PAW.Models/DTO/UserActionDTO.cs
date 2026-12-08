@@ -30,7 +30,7 @@ public class UserActionDTO
     {
         return new UserAction
         {
-            Id = dto.Id,
+            Id = dto.Id ?? 0,
             Name = dto.Name,
             Description = dto.Description
         };

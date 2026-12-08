@@ -30,7 +30,7 @@ public class UserRoleDTO
     {
         return new UserRole
         {
-            Id = dto.Id,
+            Id = dto.Id ?? 0,
             RoldId = dto.RoleId,
             UserId = dto.UserId
         };
