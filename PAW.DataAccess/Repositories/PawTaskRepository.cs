@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using PAW.DataAccess.MSSQL;
 using PAW.Repositories;
 using PawTask = PAW.Models.Task;
 
@@ -20,6 +21,6 @@ public interface IPawTaskRepository : IRepositoryBase<PawTask>
     Task<bool> ExistsAsync(PawTask entity);
 }
 
-public class PawTaskRepository : RepositoryBase<PawTask>, IPawTaskRepository
+public class PawTaskRepository(ProductDbContext context) : RepositoryBase<PawTask>(context), IPawTaskRepository
 {
 }

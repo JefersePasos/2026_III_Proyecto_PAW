@@ -1,4 +1,5 @@
 ﻿using PAW.Models;
+using PAW.DataAccess.MSSQL;
 using PAW.Repositories;
 
 namespace PAW.DataAccess.Repositories;
@@ -15,7 +16,7 @@ public interface IProductRepository : IRepositoryBase<Product>
     Task<bool> ExistsAsync(Product entity);
 }
 
-public class ProductRepository : RepositoryBase<Product>, IProductRepository
+public class ProductRepository(ProductDbContext context) : RepositoryBase<Product>(context), IProductRepository
 {
 }
 

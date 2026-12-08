@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using PAW.Models;
+using PAW.DataAccess.MSSQL;
 using PAW.Repositories;
 
 namespace PAW.DataAccess.Repositories;
@@ -20,6 +21,6 @@ public interface IComponentRepository : IRepositoryBase<Component>
     Task<bool> ExistsAsync(Component entity);
 }
 
-public class ComponentRepository : RepositoryBase<Component>, IComponentRepository
+public class ComponentRepository(ProductDbContext context) : RepositoryBase<Component>(context), IComponentRepository
 {
 }

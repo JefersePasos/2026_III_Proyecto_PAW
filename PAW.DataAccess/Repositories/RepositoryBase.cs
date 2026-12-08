@@ -79,10 +79,11 @@ public abstract class RepositoryBase<T> : IRepositoryBase<T> where T : class
     /// <summary>
     /// Initializes a new instance of the <see cref="RepositoryBase{T}"/> class.
     /// </summary>
-    public RepositoryBase()
+    /// <param name="context">The database context, provided by dependency injection.</param>
+    protected RepositoryBase(ProductDbContext context)
     {
-        _context = new ProductDbContext();
-        DbSet<T> _sdbSet = _context.Set<T>();
+        _context = context;
+        DbSet = _context.Set<T>();
     }
 
     public async Task<bool> UpsertAsync(T entity, bool isUpdating)

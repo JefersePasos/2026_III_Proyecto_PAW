@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using PAW.Models;
+using PAW.DataAccess.MSSQL;
 using PAW.Repositories;
 
 namespace PAW.DataAccess.Repositories;
@@ -20,6 +21,6 @@ public interface IUserActionRepository : IRepositoryBase<UserAction>
     Task<bool> ExistsAsync(UserAction entity);
 }
 
-public class UserActionRepository : RepositoryBase<UserAction>, IUserActionRepository
+public class UserActionRepository(ProductDbContext context) : RepositoryBase<UserAction>(context), IUserActionRepository
 {
 }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using PAW.Models;
+using PAW.DataAccess.MSSQL;
 using PAW.Repositories;
 
 namespace PAW.DataAccess.Repositories;
@@ -20,6 +21,6 @@ public interface ISupplierRepository : IRepositoryBase<Supplier>
     Task<bool> ExistsAsync(Supplier entity);
 }
 
-public class SupplierRepository : RepositoryBase<Supplier>, ISupplierRepository
+public class SupplierRepository(ProductDbContext context) : RepositoryBase<Supplier>(context), ISupplierRepository
 {
 }

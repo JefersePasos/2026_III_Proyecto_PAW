@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using PAW.Models;
+using PAW.DataAccess.MSSQL;
 using PAW.Repositories;
 
 namespace PAW.DataAccess.Repositories;
@@ -20,6 +21,6 @@ public interface IRoleRepository : IRepositoryBase<Role>
     Task<bool> ExistsAsync(Role entity);
 }
 
-public class RoleRepository : RepositoryBase<Role>, IRoleRepository
+public class RoleRepository(ProductDbContext context) : RepositoryBase<Role>(context), IRoleRepository
 {
 }
