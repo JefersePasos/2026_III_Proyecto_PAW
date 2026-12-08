@@ -98,7 +98,7 @@ public abstract class RepositoryBase<T> : IRepositoryBase<T> where T : class
     /// </summary>
     /// <param name="entity">The entity to be saved in the database.</param>
     /// <returns>A task that represents the asynchronous operation. The task result contains a boolean indicating success.</returns>
-    public async Task<bool> CreateAsync(T entity)
+    public virtual async Task<bool> CreateAsync(T entity)
     {
         try
         {
@@ -120,12 +120,30 @@ public abstract class RepositoryBase<T> : IRepositoryBase<T> where T : class
     {
         try
         {
+            DetachOtherInstanceWithSameKey(entity);
             _context.Update(entity);
             return await SaveAsync();
         }
         catch (Exception ex)
         {
             throw new PAWException(ex);
+        }
+    }
+
+    /// <summary>
+    /// Si ya hay otra instancia con la misma llave en el seguimiento de EF (por ejemplo, una
+    /// cargada con FindAsync), la suelta para poder actualizar con la instancia nueva.
+    /// </summary>
+    private void DetachOtherInstanceWithSameKey(T entity)
+    {
+        var keyProps = _context.Model.FindEntityType(typeof(T))!.FindPrimaryKey()!.Properties;
+        var entry = _context.Entry(entity);
+        var other = _context.ChangeTracker.Entries<T>().FirstOrDefault(e =>
+            !ReferenceEquals(e.Entity, entity) &&
+            keyProps.All(k => Equals(e.Property(k.Name).CurrentValue, entry.Property(k.Name).CurrentValue)));
+        if (other != null)
+        {
+            other.State = EntityState.Detached;
         }
     }
 
@@ -189,7 +207,10 @@ public abstract class RepositoryBase<T> : IRepositoryBase<T> where T : class
     {
         try
         {
-            return await _context.Set<T>().FindAsync(id);
+            // La llave puede ser int, decimal, etc.: convertimos el id al tipo real de la llave
+            var keyType = _context.Model.FindEntityType(typeof(T))!.FindPrimaryKey()!.Properties[0].ClrType;
+            var key = Convert.ChangeType(id, Nullable.GetUnderlyingType(keyType) ?? keyType);
+            return await _context.Set<T>().FindAsync(key);
         }
         catch (Exception ex)
         {
