@@ -1,7 +1,12 @@
+using System.Globalization;
 using APW.Architecture;
 using PAW.Web.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Los inputs numericos del navegador envian "3.5" (con punto): usamos cultura invariante
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
