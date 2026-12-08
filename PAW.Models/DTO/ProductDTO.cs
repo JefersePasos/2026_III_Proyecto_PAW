@@ -13,7 +13,7 @@ public class ProductDTO
     [JsonPropertyName("description")]
     public string Description { get; set; }
     [JsonPropertyName("rating")]
-    public int Rating { get; set; }
+    public decimal Rating { get; set; }
     [JsonPropertyName("modifiedBy")]
     public string? ModifiedBy { get; set; }
     [JsonPropertyName("createdBy")]
@@ -29,11 +29,12 @@ public class ProductDTO
     {
         return new ProductDTO
         {
-            Id = Guid.NewGuid(),
+            // Guid estable: se deriva del ProductId, asi no cambia entre consultas
+            Id = new Guid(product.ProductId, 0, 0, new byte[8]),
             ProductId = product.ProductId,
             Name = product.ProductName!,
             Description = product.Description!,
-            Rating = (int)(product.Rating ?? 0),
+            Rating = product.Rating ?? 0,
             ModifiedBy = product.ModifiedBy,
             CreatedBy = product.CreatedBy,
             Comments = string.Empty, // Assuming comments are not present in the Product entity
@@ -52,6 +53,7 @@ public class ProductDTO
                 Rating = productDTO.Rating,
                 ModifiedBy = productDTO.ModifiedBy,
                 CreatedBy = productDTO.CreatedBy,
+                CreatedDate = productDTO.CreatedDate,
                 LastModified = productDTO.ModifiedDate
             };
     }

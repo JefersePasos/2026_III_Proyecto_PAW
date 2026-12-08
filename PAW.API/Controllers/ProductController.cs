@@ -20,6 +20,10 @@ namespace PAW.API.Controllers
         public async Task<ActionResult<ProductDTO>> GetById(int id)
         {
             var product = await productRepository.FindAsync(id);
+            if (product == null)
+            {
+                return NotFound();
+            }
             return ProductDTO.ConvertFrom(product);
         }
 
@@ -37,15 +41,15 @@ namespace PAW.API.Controllers
             foreach (var p in Products)
             {
                 if (p.ProductId > 0)
-                    await productRepository.CreateAsync(p);
-                else await productRepository.UpdateAsync(p);
+                    await productRepository.UpdateAsync(p);
+                else await productRepository.CreateAsync(p);
             }
 
             /*Products.ToList().ForEach(async x =>
             {
                 if (x.Id > 0)
-                    await productRepository.CreateAsync(x);
-                else await productRepository.UpdateAsync(x);
+                    await productRepository.UpdateAsync(x);
+                else await productRepository.CreateAsync(x);
             });*/
             return true;
         }
