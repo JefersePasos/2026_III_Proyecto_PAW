@@ -7,7 +7,7 @@ namespace PAW.API.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class ProductController(ILogger<ProductController> logger, IProductRepository productRepository) : ControllerBase
+    public class ProductController(IProductRepository productRepository) : ControllerBase
     {
         [HttpGet(Name = "GetProducts")]
         public async Task<IEnumerable<ProductDTO>> GetAll()
