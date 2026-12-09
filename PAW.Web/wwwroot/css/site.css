@@ -20,3 +20,36 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+/* Selector de rating con estrellas */
+.star-rating {
+  position: relative;
+  display: inline-flex;
+  flex-direction: row-reverse; /* el DOM va de 5 a 1; visualmente se ve de 1 a 5 */
+}
+
+.star-rating input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.star-rating label {
+  font-size: 2rem;
+  line-height: 1;
+  color: #ccc;
+  cursor: pointer;
+  padding: 0 0.1rem;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: #ffc107;
+}
+
+.star-rating input:focus-visible + label {
+  outline: 2px solid #0d6efd;
+  border-radius: 4px;
+}

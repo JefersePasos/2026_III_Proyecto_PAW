@@ -67,7 +67,14 @@ namespace PAW.Web.Controllers
                 return View(dto);
             }
 
-            await _productService.CreateProductAsync(dto);
+            var created = await _productService.CreateProductAsync(dto);
+            if (!created)
+            {
+                ModelState.AddModelError(string.Empty, "The product could not be created.");
+                await LoadLookupsAsync();
+                return View(dto);
+            }
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -95,13 +102,24 @@ namespace PAW.Web.Controllers
                 return BadRequest();
             }
 
+            // El "id" de la ruta tambien intenta enlazarse a ProductDTO.Id (un Guid) y lo invalida.
+            // Ese Guid no se usa al guardar, asi que se quita de la validacion.
+            ModelState.Remove(nameof(ProductDTO.Id));
+
             if (!ModelState.IsValid)
             {
                 await LoadLookupsAsync();
                 return View(dto);
             }
 
-            await _productService.UpdateProductAsync(id, dto);
+            var updated = await _productService.UpdateProductAsync(id, dto);
+            if (!updated)
+            {
+                ModelState.AddModelError(string.Empty, "The product could not be updated.");
+                await LoadLookupsAsync();
+                return View(dto);
+            }
+
             return RedirectToAction(nameof(Index));
         }
 
