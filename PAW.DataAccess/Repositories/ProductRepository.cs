@@ -7,15 +7,6 @@ namespace PAW.DataAccess.Repositories;
 
 public interface IProductRepository : IRepositoryBase<Product>
 {
-    Task<bool> UpsertAsync(Product entity, bool isUpdating);
-    Task<bool> CreateAsync(Product entity);
-    Task<bool> DeleteAsync(Product entity);
-    Task<IEnumerable<Product>> ReadAsync();
-    Task<Product> FindAsync(int id);
-    Task<bool> UpdateAsync(Product entity);
-    Task<bool> UpdateManyAsync(IEnumerable<Product> entities);
-    Task<bool> ExistsAsync(Product entity);
-
     /// <summary>
     /// Busca un producto junto con su categoria, inventario y supplier.
     /// </summary>

@@ -227,8 +227,11 @@ public abstract class RepositoryBase<T> : IRepositoryBase<T> where T : class
     {
         try
         {
-            var items = await ReadAsync();
-            return items.Any(x => x.Equals(entity));
+            // Busca por llave primaria: no trae la tabla completa a memoria
+            var keyProps = _context.Model.FindEntityType(typeof(T))!.FindPrimaryKey()!.Properties;
+            var entry = _context.Entry(entity);
+            var keyValues = keyProps.Select(k => entry.Property(k.Name).CurrentValue).ToArray();
+            return await _context.Set<T>().FindAsync(keyValues) != null;
         }
         catch (Exception ex)
         {
