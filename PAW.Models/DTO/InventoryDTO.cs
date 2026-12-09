@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
 namespace PAW.Models.DTO;
@@ -12,8 +13,10 @@ public class InventoryDTO
     [JsonPropertyName("inventoryId")]
     public int InventoryId { get; set; }
     [JsonPropertyName("unitPrice")]
+    [Range(0, 99999999.99)]
     public decimal? UnitPrice { get; set; }
     [JsonPropertyName("unitsInStock")]
+    [Range(0, int.MaxValue)]
     public int? UnitsInStock { get; set; }
     [JsonPropertyName("lastUpdated")]
     public DateTime? LastUpdated { get; set; }
@@ -22,6 +25,7 @@ public class InventoryDTO
     [JsonPropertyName("dateAdded")]
     public DateTime? DateAdded { get; set; }
     [JsonPropertyName("modifiedBy")]
+    [StringLength(255)]
     public string? ModifiedBy { get; set; }
 
     public static InventoryDTO ConvertFrom(Inventory inventory)

@@ -30,6 +30,7 @@ namespace PAW.API.Controllers
         public async Task<ActionResult<bool>> Create([FromBody] NotificationDTO dto)
         {
             var entity = NotificationDTO.ConvertTo(dto);
+            entity.CreatedAt ??= DateTime.Now;
             var result = await repository.CreateAsync(entity);
             return Ok(result);
         }

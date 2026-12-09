@@ -30,6 +30,8 @@ namespace PAW.API.Controllers
         public async Task<ActionResult<bool>> Create([FromBody] UserDTO dto)
         {
             var entity = UserDTO.ConvertTo(dto);
+            entity.CreatedAt = DateTime.Now;
+            entity.LastModified = DateTime.Now;
             var result = await repository.CreateAsync(entity);
             return Ok(result);
         }
@@ -45,6 +47,7 @@ namespace PAW.API.Controllers
 
             var entity = UserDTO.ConvertTo(dto);
             entity.UserId = id;
+            entity.LastModified = DateTime.Now;
             // El DTO no trae la contrasena: se conserva la que ya existe
             entity.PasswordHash = existing.PasswordHash;
             var result = await repository.UpdateAsync(entity);

@@ -30,6 +30,7 @@ namespace PAW.API.Controllers
         public async Task<ActionResult<bool>> Create([FromBody] SupplierDTO dto)
         {
             var entity = SupplierDTO.ConvertTo(dto);
+            entity.LastModified = DateTime.Now;
             var result = await repository.CreateAsync(entity);
             return Ok(result);
         }
@@ -45,6 +46,7 @@ namespace PAW.API.Controllers
 
             var entity = SupplierDTO.ConvertTo(dto);
             entity.SupplierId = id;
+            entity.LastModified = DateTime.Now;
             var result = await repository.UpdateAsync(entity);
             return Ok(result);
         }
