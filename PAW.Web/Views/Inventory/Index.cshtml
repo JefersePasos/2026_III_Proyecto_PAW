@@ -1,4 +1,4 @@
-@model IEnumerable<PAW.Models.DTO.InventoryDTO>
+@model PAW.Web.Models.PagedList<PAW.Models.DTO.InventoryDTO>
 @{
     ViewData["Title"] = "Inventory Page";
 }
@@ -13,6 +13,14 @@
             Add Inventory
         </a>
     </div>
+
+    @if (TempData["Error"] is string errorMessage)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @errorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
 
     <div class="card shadow-sm">
         <div class="card-body">
@@ -81,12 +89,13 @@
                                                 Edit
                                             </a>
 
-                                            <!-- Details -->
-                                            <a asp-action="Details"
-                                               asp-route-id="@item.InventoryId"
-                                               class="btn btn-sm btn-info">
+                                            <!-- Details (abre un modal con una Partial View) -->
+                                            <button type="button"
+                                                    class="btn btn-sm btn-info"
+                                                    data-details-url="@Url.Action("Details", new { id = item.InventoryId })"
+                                                    data-details-title="Inventory details">
                                                 Details
-                                            </a>
+                                            </button>
 
                                             <!-- Delete -->
                                             <a asp-action="Delete"
@@ -117,7 +126,15 @@
 
             </div>
 
+            <partial name="_Pager" model="Model" />
+
         </div>
     </div>
 
 </div>
+
+<partial name="_DetailsModal" />
+
+@section Scripts {
+    <script src="~/js/details-modal.js" asp-append-version="true"></script>
+}

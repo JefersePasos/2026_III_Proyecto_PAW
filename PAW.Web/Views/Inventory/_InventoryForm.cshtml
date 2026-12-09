@@ -1,0 +1,40 @@
+@model PAW.Models.DTO.InventoryDTO
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var isEdit = (bool)(ViewData["IsEdit"] ?? false);
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+@if (isEdit)
+{
+    <input type="hidden" asp-for="InventoryId" />
+}
+
+<div class="mb-3">
+    <label asp-for="UnitPrice" class="form-label">Unit Price</label>
+    <input asp-for="UnitPrice" class="form-control" type="number" step="0.01" min="0" />
+    <span asp-validation-for="UnitPrice" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="UnitsInStock" class="form-label">Units In Stock</label>
+    <input asp-for="UnitsInStock" class="form-control" type="number" step="1" min="0" />
+    <span asp-validation-for="UnitsInStock" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ProductId" class="form-label">Product</label>
+    <select asp-for="ProductId" class="form-select" asp-items="@((IEnumerable<SelectListItem>)ViewBag.Products)">
+        <option value="">-- Select --</option>
+    </select>
+    <span asp-validation-for="ProductId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ModifiedBy" class="form-label">Modified By</label>
+    <input asp-for="ModifiedBy" class="form-control" />
+    <span asp-validation-for="ModifiedBy" class="text-danger"></span>
+</div>
+
+<input type="hidden" asp-for="DateAdded" />

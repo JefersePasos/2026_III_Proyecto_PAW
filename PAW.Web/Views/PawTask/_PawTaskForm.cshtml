@@ -1,0 +1,54 @@
+@model PAW.Models.DTO.PawTaskDTO
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var isEdit = (bool)(ViewData["IsEdit"] ?? false);
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+@if (isEdit)
+{
+    <input type="hidden" asp-for="Id" />
+}
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label">Name</label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label">Description</label>
+    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+@{
+    var statuses = new List<string> { "Pending", "In Progress", "Completed" };
+    if (!string.IsNullOrEmpty(Model.Status) && !statuses.Contains(Model.Status)) { statuses.Add(Model.Status); }
+}
+<div class="mb-3">
+    <label asp-for="Status" class="form-label">Status</label>
+    <select asp-for="Status" class="form-select">
+        <option value="">-- Select --</option>
+        @foreach (var s in statuses)
+        {
+            <option value="@s" selected="@(Model.Status == s)">@s</option>
+        }
+    </select>
+    <span asp-validation-for="Status" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="DueDate" class="form-label">Due Date</label>
+    <input type="date" name="DueDate" id="DueDate" class="form-control" value="@(Model.DueDate?.ToString("yyyy-MM-dd"))" />
+    <span asp-validation-for="DueDate" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ModifiedBy" class="form-label">Modified By</label>
+    <input asp-for="ModifiedBy" class="form-control" />
+    <span asp-validation-for="ModifiedBy" class="text-danger"></span>
+</div>
+
+<input type="hidden" asp-for="CreatedAt" />

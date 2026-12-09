@@ -1,0 +1,47 @@
+@model PAW.Models.DTO.UserDTO
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var isEdit = (bool)(ViewData["IsEdit"] ?? false);
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+@if (isEdit)
+{
+    <input type="hidden" asp-for="UserId" />
+}
+
+<div class="mb-3">
+    <label asp-for="Username" class="form-label">Username</label>
+    <input asp-for="Username" class="form-control" />
+    <span asp-validation-for="Username" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Email" class="form-label">Email</label>
+    <input asp-for="Email" class="form-control" type="email" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="RoleId" class="form-label">Role</label>
+    <select asp-for="RoleId" class="form-select" asp-items="@((IEnumerable<SelectListItem>)ViewBag.Roles)">
+        <option value="">-- Select --</option>
+    </select>
+    <span asp-validation-for="RoleId" class="text-danger"></span>
+</div>
+
+<div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="IsActive" name="IsActive" value="true" @(Model.IsActive == true ? "checked" : "") />
+    <input type="hidden" name="IsActive" value="false" />
+    <label class="form-check-label" for="IsActive">Active</label>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ModifiedBy" class="form-label">Modified By</label>
+    <input asp-for="ModifiedBy" class="form-control" />
+    <span asp-validation-for="ModifiedBy" class="text-danger"></span>
+</div>
+
+<input type="hidden" asp-for="CreatedAt" />
+<input type="hidden" asp-for="LastModifiedBy" />

@@ -1,0 +1,61 @@
+@model PAW.Models.DTO.SupplierDTO
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var isEdit = (bool)(ViewData["IsEdit"] ?? false);
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+@if (isEdit)
+{
+    <input type="hidden" asp-for="SupplierId" />
+}
+
+<div class="mb-3">
+    <label asp-for="SupplierName" class="form-label">Name</label>
+    <input asp-for="SupplierName" class="form-control" />
+    <span asp-validation-for="SupplierName" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ContactName" class="form-label">Contact Name</label>
+    <input asp-for="ContactName" class="form-control" />
+    <span asp-validation-for="ContactName" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ContactTitle" class="form-label">Contact Title</label>
+    <input asp-for="ContactTitle" class="form-control" />
+    <span asp-validation-for="ContactTitle" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Phone" class="form-label">Phone</label>
+    <input asp-for="Phone" class="form-control" />
+    <span asp-validation-for="Phone" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Address" class="form-label">Address</label>
+    <input asp-for="Address" class="form-control" />
+    <span asp-validation-for="Address" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="City" class="form-label">City</label>
+    <input asp-for="City" class="form-control" />
+    <span asp-validation-for="City" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Country" class="form-label">Country</label>
+    <input asp-for="Country" class="form-control" />
+    <span asp-validation-for="Country" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ModifiedBy" class="form-label">Modified By</label>
+    <input asp-for="ModifiedBy" class="form-control" />
+    <span asp-validation-for="ModifiedBy" class="text-danger"></span>
+</div>
+

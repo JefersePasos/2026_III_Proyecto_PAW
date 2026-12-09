@@ -1,0 +1,17 @@
+@model PAW.Web.Models.EntityWithProducts<PAW.Models.DTO.CategoryDTO>
+
+<partial name="_CategoryInfo" model="Model.Entity" />
+
+<div class="card mt-3">
+    <div class="card-header fw-semibold">Associated products</div>
+    <div class="card-body">
+        @if (Model.Products.Any())
+        {
+            <partial name="_ProductsList" model="Model.Products" />
+        }
+        else
+        {
+            <p class="text-muted mb-0">No products associated.</p>
+        }
+    </div>
+</div>
