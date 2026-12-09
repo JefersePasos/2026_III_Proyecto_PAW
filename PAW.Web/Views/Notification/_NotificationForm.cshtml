@@ -1,0 +1,34 @@
+@model PAW.Models.DTO.NotificationDTO
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var isEdit = (bool)(ViewData["IsEdit"] ?? false);
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+@if (isEdit)
+{
+    <input type="hidden" asp-for="Id" />
+}
+
+<div class="mb-3">
+    <label asp-for="UserId" class="form-label">User</label>
+    <select asp-for="UserId" class="form-select" asp-items="@((IEnumerable<SelectListItem>)ViewBag.Users)">
+        <option value="">-- Select --</option>
+    </select>
+    <span asp-validation-for="UserId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Message" class="form-label">Message</label>
+    <input asp-for="Message" class="form-control" />
+    <span asp-validation-for="Message" class="text-danger"></span>
+</div>
+
+<div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="IsRead" name="IsRead" value="true" @(Model.IsRead == true ? "checked" : "") />
+    <input type="hidden" name="IsRead" value="false" />
+    <label class="form-check-label" for="IsRead">Read</label>
+</div>
+
+<input type="hidden" asp-for="CreatedAt" />

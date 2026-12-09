@@ -1,0 +1,28 @@
+@model PAW.Models.DTO.InventoryDTO
+@{
+    ViewData["Title"] = "Edit Inventory";
+    ViewData["IsEdit"] = true;
+}
+
+<div class="container mt-4">
+
+    <h2>Edit Inventory</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Edit" asp-route-id="@Model.InventoryId" method="post">
+                <partial name="_InventoryForm" model="Model" />
+
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,29 @@
+@model PAW.Models.DTO.UserRoleDTO
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var isEdit = (bool)(ViewData["IsEdit"] ?? false);
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+@if (isEdit)
+{
+    <input type="hidden" asp-for="Id" />
+}
+
+<div class="mb-3">
+    <label asp-for="RoleId" class="form-label">Role</label>
+    <select asp-for="RoleId" class="form-select" asp-items="@((IEnumerable<SelectListItem>)ViewBag.Roles)">
+        <option value="">-- Select --</option>
+    </select>
+    <span asp-validation-for="RoleId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="UserId" class="form-label">User</label>
+    <select asp-for="UserId" class="form-select" asp-items="@((IEnumerable<SelectListItem>)ViewBag.Users)">
+        <option value="">-- Select --</option>
+    </select>
+    <span asp-validation-for="UserId" class="text-danger"></span>
+</div>
+

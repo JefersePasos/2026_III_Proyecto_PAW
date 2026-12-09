@@ -1,0 +1,84 @@
+﻿@model PAW.Models.DTO.ProductDTO
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var isEdit = (bool)(ViewData["IsEdit"] ?? false);
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<input type="hidden" asp-for="ProductId" />
+<input type="hidden" asp-for="CreatedDate" />
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+@{
+    var rated = (int)Math.Round(Model.Rating, MidpointRounding.AwayFromZero);
+}
+
+<div class="mb-3">
+    <label class="form-label">Rating</label>
+    <div class="d-flex align-items-center gap-3">
+        <div class="star-rating" role="radiogroup" aria-label="Rating">
+            @for (var i = 5; i >= 1; i--)
+            {
+                <input type="radio" name="Rating" id="rating-@(i)" value="@(i)" @(rated == i ? "checked" : "") />
+                <label for="rating-@(i)" title="@(i) star@(i > 1 ? "s" : "")">&#9733;</label>
+            }
+        </div>
+        <div class="form-check mb-0">
+            <input class="form-check-input" type="radio" name="Rating" id="rating-0" value="0" @(rated == 0 ? "checked" : "") />
+            <label class="form-check-label small text-muted" for="rating-0">No rating</label>
+        </div>
+    </div>
+    <span asp-validation-for="Rating" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" class="form-select" asp-items="@((IEnumerable<SelectListItem>)ViewBag.Categories)">
+            <option value="">-- None --</option>
+        </select>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <label asp-for="SupplierId" class="form-label"></label>
+        <select asp-for="SupplierId" class="form-select" asp-items="@((IEnumerable<SelectListItem>)ViewBag.Suppliers)">
+            <option value="">-- None --</option>
+        </select>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <label asp-for="InventoryId" class="form-label"></label>
+        <select asp-for="InventoryId" class="form-select" asp-items="@((IEnumerable<SelectListItem>)ViewBag.Inventories)">
+            <option value="">-- None --</option>
+        </select>
+    </div>
+</div>
+
+@if (isEdit)
+{
+    <input type="hidden" asp-for="CreatedBy" />
+}
+else
+{
+    <div class="mb-3">
+        <label asp-for="CreatedBy" class="form-label"></label>
+        <input asp-for="CreatedBy" class="form-control" />
+    </div>
+}
+
+<div class="mb-3">
+    <label asp-for="ModifiedBy" class="form-label"></label>
+    <input asp-for="ModifiedBy" class="form-control" />
+</div>

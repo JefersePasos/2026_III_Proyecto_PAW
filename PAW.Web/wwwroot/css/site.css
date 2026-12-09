@@ -1,22 +1,770 @@
+/* ==========================================================================
+   PAW.Web - estilo minimalista en tonos pastel (lavanda y menta)
+   Se carga despues de Bootstrap y lo ajusta con variables y overrides.
+   ========================================================================== */
+
+:root {
+  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --ink: #2a2833;
+  --ink-soft: #4a475a;
+  --muted: #7d7a8c;
+  --line: #ece8f2;
+
+  --lav-50: #f6f3fc;
+  --lav-100: #ece6f9;
+  --lav-200: #ddd3f4;
+  --lav-300: #cbbdee;
+  --lav-500: #9784d6;
+  --lav-700: #5f4fa3;
+
+  --mint-100: #e1f4ea;
+  --mint-300: #b4e2cc;
+  --mint-700: #2d7358;
+
+  --peach-100: #fde9df;
+  --peach-200: #fbd9c8;
+  --peach-700: #a4543a;
+
+  --sky-100: #e4eefa;
+  --sky-200: #d3e4f6;
+  --sky-700: #38689b;
+
+  --rose-100: #fbe4ea;
+  --rose-200: #f7d2dc;
+  --rose-700: #9f3d57;
+
+  --amber: #efc267;
+
+  --radius: 16px;
+  --sidebar-w: 248px;
+}
+
+/* ---------- Base ---------- */
 html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
+  font-size: 15px;
   position: relative;
   min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--lav-700);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #483a89;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.65rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lav-500);
+  outline-offset: 2px;
+}
+
+/* ---------- Estructura: barra lateral + contenido ---------- */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1rem 1.25rem;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  z-index: 1040;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.75rem 2.75rem 3rem;
+}
+
+/* Las vistas traen su propio .container: aqui no hace falta */
+.content .container {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 0 !important;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.25rem 2.75rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+.site-footer a:hover {
+  color: var(--lav-700);
+}
+
+/* ---------- Marca ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.65rem 1.4rem;
+  color: var(--ink);
+}
+
+.brand:hover {
+  color: var(--ink);
+}
+
+.brand-mark {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px 9px 9px 3px;
+  background: var(--lav-300);
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--mint-300);
+  border: 2px solid var(--surface);
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: -0.03em;
+}
+
+.brand-name span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ---------- Navegacion lateral ---------- */
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-label {
+  margin: 1.35rem 0 0.35rem;
+  padding: 0 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.side-link::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background 0.15s ease;
+}
+
+.side-link:hover {
+  background: var(--lav-50);
+  color: var(--ink);
+}
+
+.side-link.active {
+  background: var(--lav-100);
+  color: var(--lav-700);
+  font-weight: 500;
+}
+
+.side-link.active::before {
+  background: var(--lav-500);
+}
+
+.side-foot {
+  margin: auto 0 0;
+  padding: 1.5rem 0.7rem 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Barra superior y fondo: solo en pantallas pequenas */
+.topbar,
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 0 20px 50px -20px rgba(42, 40, 51, 0.35);
+  }
+
+  .sidebar.is-open {
+    transform: none;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1.1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand-compact {
+    padding: 0;
+  }
+
+  .menu-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 0.3rem 0.95rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .sidebar-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(42, 40, 51, 0.25);
+    z-index: 1035;
+  }
+
+  .content {
+    padding: 1.6rem 1.1rem 2.5rem;
+  }
+
+  .site-footer {
+    padding: 1.1rem;
+  }
+}
+
+/* ---------- Portada ---------- */
+.home {
+  padding-top: 1.5rem;
+  max-width: 880px;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lav-700);
+}
+
+.home-title {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.home-lead {
+  max-width: 34rem;
+  margin: 0 0 3rem;
+  font-size: 1.08rem;
+  color: var(--muted);
+}
+
+.home-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 2.5rem 2rem;
+}
+
+.home-group h2 {
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+
+.home-group a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  color: var(--ink);
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, padding 0.15s ease;
+}
+
+.home-group a i {
+  font-style: normal;
+  color: var(--lav-300);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.home-group a:hover {
+  color: var(--lav-700);
+  padding-left: 0.3rem;
+}
+
+.home-group a:hover i {
+  color: var(--mint-700);
+  transform: translateX(3px);
+}
+
+/* ---------- Tarjetas ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(60, 50, 90, 0.04), 0 14px 30px -20px rgba(60, 50, 90, 0.18);
+}
+
+.card.shadow-sm {
+  box-shadow: 0 1px 2px rgba(60, 50, 90, 0.04), 0 14px 30px -20px rgba(60, 50, 90, 0.18) !important;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-header {
+  padding: 0.7rem 1.1rem;
+  background: var(--lav-50);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.72rem;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lav-700);
+}
+
+/* Encabezado de cada pantalla: titulo + boton */
+.content .container > .d-flex:first-child {
+  margin-bottom: 1.6rem !important;
+}
+
+/* ---------- Tablas ---------- */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-accent-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: var(--lav-50);
+  --bs-table-hover-color: var(--ink);
+  --bs-table-striped-color: var(--ink);
+  margin-bottom: 0;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.table > :not(caption) > * > * {
+  padding: 0.9rem 1rem;
+  border-bottom-color: var(--line);
+}
+
+.table-dark {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--muted);
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.table thead th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* Bootstrap dibuja una linea oscura entre thead y tbody: aqui basta el borde fino del encabezado */
+.table > :not(:first-child) {
+  border-top: 0;
+}
+
+.table strong {
+  font-weight: 600;
+}
+
+/* Estrellas de la lista */
+.text-warning {
+  color: var(--amber) !important;
+}
+
+.text-muted {
+  color: var(--muted) !important;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  font-family: var(--font);
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.5rem 1.2rem;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-sm {
+  padding: 0.28rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(151, 132, 214, 0.25);
+}
+
+.btn-primary {
+  background: var(--lav-200);
+  color: #3b2f73;
+  border-color: var(--lav-200);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background: var(--lav-300);
+  border-color: var(--lav-300);
+  color: #2f2560;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:active {
+  background: var(--lav-50);
+  border-color: var(--lav-200);
+  color: var(--ink);
+}
+
+.btn-warning {
+  background: var(--peach-100);
+  color: var(--peach-700);
+  border-color: var(--peach-100);
+}
+
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:active {
+  background: var(--peach-200);
+  border-color: var(--peach-200);
+  color: #8a432b;
+}
+
+.btn-info {
+  background: var(--sky-100);
+  color: var(--sky-700);
+  border-color: var(--sky-100);
+}
+
+.btn-info:hover,
+.btn-info:focus,
+.btn-info:active {
+  background: var(--sky-200);
+  border-color: var(--sky-200);
+  color: #2b5382;
+}
+
+.btn-danger {
+  background: var(--rose-100);
+  color: var(--rose-700);
+  border-color: var(--rose-100);
+}
+
+.btn-danger:hover,
+.btn-danger:focus,
+.btn-danger:active {
+  background: var(--rose-200);
+  border-color: var(--rose-200);
+  color: #832f47;
+}
+
+.btn-success {
+  background: var(--mint-100);
+  color: var(--mint-700);
+  border-color: var(--mint-100);
+}
+
+.btn-group {
+  gap: 0.35rem;
+}
+
+.btn-group > .btn {
+  flex: none;
+  margin-left: 0 !important;
+  border-radius: 999px !important;
+}
+
+.btn-close:focus {
+  box-shadow: 0 0 0 0.2rem rgba(151, 132, 214, 0.25);
+}
+
+/* ---------- Formularios ---------- */
+.form-label {
+  margin-bottom: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.form-control,
+.form-select {
+  padding: 0.62rem 0.9rem;
+  font-family: var(--font);
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--lav-500);
+  box-shadow: 0 0 0 0.2rem rgba(151, 132, 214, 0.22);
+}
+
+.form-control::placeholder {
+  color: #b3b0c0;
+}
+
+.form-check-input {
+  border-color: var(--lav-300);
+}
+
+.form-check-input:checked {
+  background-color: var(--lav-500);
+  border-color: var(--lav-500);
+}
+
+.text-danger,
+.field-validation-error,
+.validation-summary-errors {
+  color: var(--rose-700) !important;
+  font-size: 0.82rem;
+}
+
+/* ---------- Avisos ---------- */
+.alert {
+  border: 0;
+  border-radius: 14px;
+  padding: 0.9rem 1.15rem;
+}
+
+.alert-warning {
+  background: var(--peach-100);
+  color: var(--peach-700);
+}
+
+.alert-danger {
+  background: var(--rose-100);
+  color: var(--rose-700);
+}
+
+.alert-success {
+  background: var(--mint-100);
+  color: var(--mint-700);
+}
+
+/* ---------- Modal ---------- */
+.modal-content {
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -24px rgba(42, 40, 51, 0.35);
+}
+
+.modal-header,
+.modal-footer {
+  padding: 1.1rem 1.5rem;
+  border-color: var(--line);
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.modal-backdrop.show {
+  opacity: 0.25;
+}
+
+/* ---------- Listas de detalle ---------- */
+dl.row dt {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+dl.row dd {
+  margin-bottom: 0.55rem;
+}
+
+/* ---------- Paginacion ---------- */
+.pagination {
+  gap: 0.3rem;
+}
+
+.page-link {
+  min-width: 2.25rem;
+  padding: 0.38rem 0.7rem;
+  text-align: center;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px !important;
+}
+
+.pagination .page-item:not(:first-child) .page-link {
+  margin-left: 0;
+}
+
+.page-link:hover {
+  background: var(--lav-50);
+  color: var(--lav-700);
+}
+
+.page-link:focus {
+  box-shadow: 0 0 0 0.2rem rgba(151, 132, 214, 0.25);
+}
+
+.page-item.active .page-link {
+  background: var(--lav-200);
+  color: #3b2f73;
+}
+
+.page-item.disabled .page-link {
+  background: transparent;
+  color: #cbc7d6;
+}
+
+/* ---------- Selector de rating con estrellas ---------- */
+.star-rating {
+  position: relative;
+  display: inline-flex;
+  flex-direction: row-reverse; /* el DOM va de 5 a 1; visualmente se ve de 1 a 5 */
+}
+
+.star-rating input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.star-rating label {
+  padding: 0 0.1rem;
+  font-size: 2rem;
+  line-height: 1;
+  color: #ddd5ee;
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: var(--amber);
+}
+
+.star-rating input:focus-visible + label {
+  outline: 2px solid var(--lav-500);
+  border-radius: 6px;
 }

@@ -7,7 +7,7 @@ namespace PAW.API.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class ProductController(ILogger<ProductController> logger, IProductRepository productRepository) : ControllerBase
+    public class ProductController(IProductRepository productRepository) : ControllerBase
     {
         [HttpGet(Name = "GetProducts")]
         public async Task<IEnumerable<ProductDTO>> GetAll()
@@ -20,7 +20,61 @@ namespace PAW.API.Controllers
         public async Task<ActionResult<ProductDTO>> GetById(int id)
         {
             var product = await productRepository.FindAsync(id);
+            if (product == null)
+            {
+                return NotFound();
+            }
             return ProductDTO.ConvertFrom(product);
+        }
+
+        [HttpGet("{id:int}/details", Name = "GetProductDetails")]
+        public async Task<ActionResult<ProductDetailDTO>> GetDetails(int id)
+        {
+            var product = await productRepository.FindWithDetailsAsync(id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+            return ProductDetailDTO.ConvertFrom(product);
+        }
+
+        [HttpPost(Name = "CreateProduct")]
+        public async Task<ActionResult<bool>> Create([FromBody] ProductDTO dto)
+        {
+            var entity = ProductDTO.ConvertTo(dto);
+            entity.ProductId = 0;
+            entity.LastModified = DateTime.Now;
+            var result = await productRepository.CreateAsync(entity);
+            return Ok(result);
+        }
+
+        [HttpPut("{id:int}", Name = "UpdateProduct")]
+        public async Task<ActionResult<bool>> Update(int id, [FromBody] ProductDTO dto)
+        {
+            var existing = await productRepository.FindAsync(id);
+            if (existing == null)
+            {
+                return NotFound();
+            }
+
+            var entity = ProductDTO.ConvertTo(dto);
+            entity.ProductId = id;
+            entity.LastModified = DateTime.Now;
+            var result = await productRepository.UpdateAsync(entity);
+            return Ok(result);
+        }
+
+        [HttpDelete("{id:int}", Name = "DeleteProduct")]
+        public async Task<ActionResult<bool>> Delete(int id)
+        {
+            var existing = await productRepository.FindAsync(id);
+            if (existing == null)
+            {
+                return NotFound();
+            }
+
+            var result = await productRepository.DeleteAsync(existing);
+            return Ok(result);
         }
 
         /*[HttpPost("filter", Name = "FilterProducts")]
@@ -31,29 +85,17 @@ namespace PAW.API.Controllers
             return results;
         }*/
 
-        [HttpPost]
+        // Guardado en lote (version original del proyecto): crea o actualiza segun ProductId
+        [HttpPost("bulk", Name = "SaveProducts")]
         public async Task<bool> Save([FromBody] IEnumerable<Product> Products)
         {
             foreach (var p in Products)
             {
                 if (p.ProductId > 0)
-                    await productRepository.CreateAsync(p);
-                else await productRepository.UpdateAsync(p);
+                    await productRepository.UpdateAsync(p);
+                else await productRepository.CreateAsync(p);
             }
-
-            /*Products.ToList().ForEach(async x =>
-            {
-                if (x.Id > 0)
-                    await productRepository.CreateAsync(x);
-                else await productRepository.UpdateAsync(x);
-            });*/
             return true;
-        }
-
-        [HttpDelete]
-        public async Task<bool> Delete(Product Product)
-        {
-            return await productRepository.DeleteAsync(Product);
         }
     }
 }

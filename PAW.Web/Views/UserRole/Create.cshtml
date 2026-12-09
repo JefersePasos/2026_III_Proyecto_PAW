@@ -1,0 +1,28 @@
+@model PAW.Models.DTO.UserRoleDTO
+@{
+    ViewData["Title"] = "Create User Role";
+    ViewData["IsEdit"] = false;
+}
+
+<div class="container mt-4">
+
+    <h2>Create User Role</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+                <partial name="_UserRoleForm" model="Model" />
+
+                <button type="submit" class="btn btn-primary">Create</button>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,65 @@
+﻿@model PAW.Models.DTO.ProductDetailDTO
+
+<h5 class="mb-3">@Model.Product.Name</h5>
+
+<dl class="row">
+    <dt class="col-sm-4">Product ID</dt>
+    <dd class="col-sm-8">@Model.Product.ProductId</dd>
+
+    <dt class="col-sm-4">Description</dt>
+    <dd class="col-sm-8">@Model.Product.Description</dd>
+
+    <dt class="col-sm-4">Rating</dt>
+    <dd class="col-sm-8">@Model.Product.Rating.ToString("0.0#")</dd>
+
+    <dt class="col-sm-4">Created By</dt>
+    <dd class="col-sm-8">@Model.Product.CreatedBy</dd>
+
+    <dt class="col-sm-4">Modified By</dt>
+    <dd class="col-sm-8">@Model.Product.ModifiedBy</dd>
+
+    <dt class="col-sm-4">Modified Date</dt>
+    <dd class="col-sm-8">@Model.Product.ModifiedDate.ToString("yyyy-MM-dd HH:mm")</dd>
+</dl>
+
+<div class="card mb-3">
+    <div class="card-header fw-semibold">Category</div>
+    <div class="card-body">
+        @if (Model.Category != null)
+        {
+            <partial name="_CategoryInfo" model="Model.Category" />
+        }
+        else
+        {
+            <p class="text-muted mb-0">No category assigned.</p>
+        }
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header fw-semibold">Inventory</div>
+    <div class="card-body">
+        @if (Model.Inventory != null)
+        {
+            <partial name="_InventoryInfo" model="Model.Inventory" />
+        }
+        else
+        {
+            <p class="text-muted mb-0">No inventory assigned.</p>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header fw-semibold">Supplier</div>
+    <div class="card-body">
+        @if (Model.Supplier != null)
+        {
+            <partial name="_SupplierInfo" model="Model.Supplier" />
+        }
+        else
+        {
+            <p class="text-muted mb-0">No supplier assigned.</p>
+        }
+    </div>
+</div>

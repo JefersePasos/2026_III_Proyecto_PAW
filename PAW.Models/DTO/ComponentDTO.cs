@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
 namespace PAW.Models.DTO;
@@ -12,8 +13,10 @@ public class ComponentDTO
     [JsonPropertyName("id")]
     public decimal Id { get; set; }
     [JsonPropertyName("name")]
+    [StringLength(50)]
     public string Name { get; set; } = null!;
     [JsonPropertyName("content")]
+    [StringLength(100)]
     public string Content { get; set; } = null!;
 
     public static ComponentDTO ConvertFrom(Component component)

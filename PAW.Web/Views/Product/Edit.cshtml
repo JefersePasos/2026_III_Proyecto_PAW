@@ -1,0 +1,28 @@
+﻿@model PAW.Models.DTO.ProductDTO
+@{
+    ViewData["Title"] = "Edit Product";
+    ViewData["IsEdit"] = true;
+}
+
+<div class="container mt-4">
+
+    <h2>Edit Product</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Edit" asp-route-id="@Model.ProductId" method="post">
+                <partial name="_ProductForm" model="Model" />
+
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

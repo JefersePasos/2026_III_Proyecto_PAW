@@ -1,9 +1,40 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Overview";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="home">
 
-</div>
+    <p class="eyebrow">Advanced Web Programming</p>
+    <h1 class="home-title">A calm place for<br />your product data.</h1>
+    <p class="home-lead">
+        Products, suppliers, stock and the people behind them. Everything in one quiet, tidy workspace.
+    </p>
+
+    <div class="home-groups">
+
+        <div class="home-group">
+            <h2>Catalog</h2>
+            <a asp-controller="Product" asp-action="Index"><span>Products</span><i>&rarr;</i></a>
+            <a asp-controller="Category" asp-action="Index"><span>Categories</span><i>&rarr;</i></a>
+            <a asp-controller="Supplier" asp-action="Index"><span>Suppliers</span><i>&rarr;</i></a>
+            <a asp-controller="Inventory" asp-action="Index"><span>Inventory</span><i>&rarr;</i></a>
+            <a asp-controller="Component" asp-action="Index"><span>Components</span><i>&rarr;</i></a>
+        </div>
+
+        <div class="home-group">
+            <h2>People</h2>
+            <a asp-controller="User" asp-action="Index"><span>Users</span><i>&rarr;</i></a>
+            <a asp-controller="Role" asp-action="Index"><span>Roles</span><i>&rarr;</i></a>
+            <a asp-controller="UserRole" asp-action="Index"><span>User roles</span><i>&rarr;</i></a>
+            <a asp-controller="UserAction" asp-action="Index"><span>User actions</span><i>&rarr;</i></a>
+        </div>
+
+        <div class="home-group">
+            <h2>Activity</h2>
+            <a asp-controller="PawTask" asp-action="Index"><span>Tasks</span><i>&rarr;</i></a>
+            <a asp-controller="Notification" asp-action="Index"><span>Notifications</span><i>&rarr;</i></a>
+        </div>
+
+    </div>
+
+</section>

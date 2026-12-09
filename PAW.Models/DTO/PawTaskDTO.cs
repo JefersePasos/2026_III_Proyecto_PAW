@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using PawTask = PAW.Models.Task;
 
@@ -13,10 +14,14 @@ public class PawTaskDTO
     [JsonPropertyName("id")]
     public int Id { get; set; }
     [JsonPropertyName("name")]
+    [Required]
+    [StringLength(255)]
     public string? Name { get; set; }
     [JsonPropertyName("description")]
+    [StringLength(1000)]
     public string? Description { get; set; }
     [JsonPropertyName("status")]
+    [StringLength(50)]
     public string? Status { get; set; }
     [JsonPropertyName("dueDate")]
     public DateTime? DueDate { get; set; }
@@ -25,6 +30,7 @@ public class PawTaskDTO
     [JsonPropertyName("lastModified")]
     public DateTime? LastModified { get; set; }
     [JsonPropertyName("modifiedBy")]
+    [StringLength(255)]
     public string? ModifiedBy { get; set; }
 
     public static PawTaskDTO ConvertFrom(PawTask task)

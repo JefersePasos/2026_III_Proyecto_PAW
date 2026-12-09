@@ -1,0 +1,28 @@
+@model PAW.Models.DTO.SupplierDTO
+@{
+    ViewData["Title"] = "Create Supplier";
+    ViewData["IsEdit"] = false;
+}
+
+<div class="container mt-4">
+
+    <h2>Create Supplier</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+                <partial name="_SupplierForm" model="Model" />
+
+                <button type="submit" class="btn btn-primary">Create</button>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

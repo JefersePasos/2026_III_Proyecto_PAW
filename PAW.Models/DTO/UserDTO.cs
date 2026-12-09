@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
 namespace PAW.Models.DTO;
@@ -12,8 +13,12 @@ public class UserDTO
     [JsonPropertyName("userId")]
     public int UserId { get; set; }
     [JsonPropertyName("username")]
+    [Required]
+    [StringLength(255)]
     public string? Username { get; set; }
     [JsonPropertyName("email")]
+    [EmailAddress]
+    [StringLength(255)]
     public string? Email { get; set; }
     [JsonPropertyName("createdAt")]
     public DateTime? CreatedAt { get; set; }
@@ -22,6 +27,7 @@ public class UserDTO
     [JsonPropertyName("lastModified")]
     public DateTime? LastModified { get; set; }
     [JsonPropertyName("modifiedBy")]
+    [StringLength(255)]
     public string? ModifiedBy { get; set; }
     [JsonPropertyName("roleId")]
     public int? RoleId { get; set; }

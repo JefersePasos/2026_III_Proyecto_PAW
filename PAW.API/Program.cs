@@ -1,7 +1,11 @@
+using Microsoft.EntityFrameworkCore;
 using PAW.DataAccess.MSSQL;
 using PAW.DataAccess.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Configuracion local por maquina (no se sube a git: ver .gitignore)
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
 
 // Add services to the container.
 
@@ -26,7 +30,9 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserActionRepository, UserActionRepository>();
 builder.Services.AddScoped<IUserRoleRepository, UserRoleRepository>();
 
-builder.Services.AddDbContext<ProductDbContext>();
+var connectionString = builder.Configuration.GetConnectionString("ProductDb")
+    ?? throw new InvalidOperationException("Falta la cadena de conexion 'ProductDb' en appsettings.");
+builder.Services.AddDbContext<ProductDbContext>(options => options.UseSqlServer(connectionString));
 
 var app = builder.Build();
 

@@ -1,0 +1,35 @@
+﻿@model IEnumerable<PAW.Models.DTO.ProductDTO>
+
+<div class="table-responsive">
+    <table class="table table-sm table-striped align-middle mb-0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>@product.ProductId</td>
+                    <td>@product.Name</td>
+                    <td>
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= product.Rating)
+                            {
+                                <span class="text-warning">&#9733;</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">&#9734;</span>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
 namespace PAW.Models.DTO;
@@ -14,6 +15,7 @@ public class NotificationDTO
     [JsonPropertyName("userId")]
     public int UserId { get; set; }
     [JsonPropertyName("message")]
+    [StringLength(255)]
     public string Message { get; set; } = null!;
     [JsonPropertyName("isRead")]
     public bool? IsRead { get; set; }
