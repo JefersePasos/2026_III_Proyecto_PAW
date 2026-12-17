@@ -5,7 +5,7 @@
     {
         ("Catalog", new[] { ("Product", "Products"), ("Category", "Categories"), ("Supplier", "Suppliers"), ("Inventory", "Inventory"), ("Component", "Components") }),
         ("People", new[] { ("User", "Users"), ("Role", "Roles"), ("UserRole", "User roles"), ("UserAction", "User actions") }),
-        ("Activity", new[] { ("PawTask", "Tasks"), ("Notification", "Notifications") })
+        ("Activity", new[] { ("PawTask", "Tasks"), ("Tasks", "Tasks \u00b7 Minimal API"), ("Notification", "Notifications") })
     };
 }
 <!DOCTYPE html>
@@ -68,6 +68,8 @@
         </div>
 
     </div>
+
+    <partial name="ExchangeRate" />
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

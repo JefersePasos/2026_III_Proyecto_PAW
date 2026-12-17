@@ -768,3 +768,135 @@ dl.row dd {
   outline: 2px solid var(--lav-500);
   border-radius: 6px;
 }
+
+
+/* ---------- Tipo de cambio flotante ---------- */
+.fx {
+  position: fixed;
+  top: 0.9rem;
+  right: 1.25rem;
+  z-index: 1045;
+  min-width: 11.5rem;
+  padding: 0.7rem 0.95rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(60, 50, 90, 0.04), 0 14px 30px -18px rgba(60, 50, 90, 0.28);
+}
+
+.fx-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.fx-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lav-300);
+  transition: background 0.2s ease;
+}
+
+.fx[data-state="ok"] .fx-dot {
+  background: var(--mint-300);
+}
+
+.fx[data-state="stale"] .fx-dot {
+  background: var(--amber);
+}
+
+.fx[data-state="error"] .fx-dot {
+  background: var(--rose-200);
+}
+
+.fx[data-state="loading"] .fx-dot {
+  animation: fx-pulse 1s ease-in-out infinite;
+}
+
+@keyframes fx-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.fx-pair {
+  flex: 1;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fx-pair i {
+  font-style: normal;
+  color: var(--lav-300);
+}
+
+.fx-refresh {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  line-height: 1;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fx-refresh:hover {
+  background: var(--lav-50);
+  color: var(--lav-700);
+}
+
+.fx-value {
+  margin-top: 0.15rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.fx-value small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.fx-meta {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.fx-credit {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.62rem;
+  color: #aaa7b8;
+}
+
+.fx-credit:hover {
+  color: var(--lav-700);
+}
+
+/* En escritorio el widget flota arriba a la derecha: se deja espacio para que no tape el contenido */
+@media (min-width: 992px) {
+  .content {
+    padding-top: 5.5rem;
+  }
+}
+
+/* En pantallas pequenas la barra superior ya ocupa esa esquina: el widget pasa abajo a la derecha */
+@media (max-width: 991.98px) {
+  .fx {
+    top: auto;
+    bottom: 0.9rem;
+    right: 0.9rem;
+  }
+}

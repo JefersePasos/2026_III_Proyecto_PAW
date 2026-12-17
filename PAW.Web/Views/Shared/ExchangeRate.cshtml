@@ -1,0 +1,11 @@
+﻿@* Tipo de cambio flotante. Los datos NO vienen del controller: los carga site.js (ExchangeRate.init) *@
+<aside class="fx" id="exchangeRate" data-state="loading" aria-live="polite" aria-label="Exchange rate">
+    <div class="fx-row">
+        <span class="fx-dot" aria-hidden="true"></span>
+        <span class="fx-pair">USD <i>&rarr;</i> CRC</span>
+        <button type="button" class="fx-refresh" id="fxRefresh" title="Refresh" aria-label="Refresh exchange rate">&#8635;</button>
+    </div>
+    <div class="fx-value" id="fxValue">&mdash;</div>
+    <div class="fx-meta" id="fxMeta">Loading&hellip;</div>
+    <a class="fx-credit" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
+</aside>

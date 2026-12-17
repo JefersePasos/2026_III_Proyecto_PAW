@@ -1,0 +1,36 @@
+@PAW.MinimalAPI_HostAddress = https://localhost:7210
+
+### Listar todas las tareas
+GET {{PAW.MinimalAPI_HostAddress}}/tasks
+Accept: application/json
+
+### Obtener una tarea por id
+GET {{PAW.MinimalAPI_HostAddress}}/tasks/1
+Accept: application/json
+
+### Crear una tarea
+POST {{PAW.MinimalAPI_HostAddress}}/tasks
+Content-Type: application/json
+
+{
+  "name": "Preparar entrega",
+  "description": "Revisar el Minimal API",
+  "status": "Pending",
+  "dueDate": "2026-12-20T00:00:00",
+  "modifiedBy": "admin"
+}
+
+### Actualizar una tarea
+PUT {{PAW.MinimalAPI_HostAddress}}/tasks/1
+Content-Type: application/json
+
+{
+  "name": "Preparar entrega",
+  "description": "Revisar el Minimal API y subir el PR",
+  "status": "In Progress",
+  "dueDate": "2026-12-20T00:00:00",
+  "modifiedBy": "admin"
+}
+
+### Eliminar una tarea
+DELETE {{PAW.MinimalAPI_HostAddress}}/tasks/1
